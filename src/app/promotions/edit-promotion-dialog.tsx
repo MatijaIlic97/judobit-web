@@ -128,8 +128,10 @@ export function EditPromotionDialog({
             >
                 <Pencil />
             </DialogTrigger>
-            <DialogContent className="sm:max-w-4xl">
-                <DialogHeader>
+            {/* Header, filters and Save stay put; only the table scrolls (both
+                ways), so the dialog fits a phone screen. Height cap: DialogContent. */}
+            <DialogContent className="sm:max-w-4xl flex flex-col overflow-hidden">
+                <DialogHeader className="shrink-0">
                     <DialogTitle>Candidates ({candidates.length})</DialogTitle>
                     <DialogDescription>
                         {dateLabel} · {locationLabel(promotion.location)}.
@@ -138,8 +140,8 @@ export function EditPromotionDialog({
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="space-y-3 py-2">
-                    <div className="flex gap-2">
+                <div className="flex min-h-0 min-w-0 flex-col gap-3 py-2">
+                    <div className="flex shrink-0 flex-wrap gap-2">
                         <Select value={filterLocation} onValueChange={(v) => setFilterLocation(v ?? 'ALL')}>
                             <SelectTrigger>
                                 <SelectValue placeholder="Location">
@@ -162,12 +164,15 @@ export function EditPromotionDialog({
                     </div>
 
                     <Input
+                        className="shrink-0"
                         placeholder="Search members..."
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                     />
 
-                    <div className="max-h-[55vh] overflow-auto rounded-md border">
+                    {/* as wide as the dialog, so the wide table scrolls sideways
+                        in here; shrinks in height to leave room for Save */}
+                    <div className="max-h-[55vh] min-h-0 min-w-0 overflow-auto overscroll-contain rounded-md border">
                         <table className="w-full caption-bottom text-sm">
                             <TableHeader className="sticky top-0 z-10 bg-background">
                                 <TableRow>
@@ -255,7 +260,7 @@ export function EditPromotionDialog({
                     </div>
                 </div>
 
-                <DialogFooter>
+                <DialogFooter className="shrink-0">
                     <Button type="button" onClick={handleSave} disabled={saving}>
                         {saving ? 'Saving...' : `Save list (${candidates.length})`}
                     </Button>
